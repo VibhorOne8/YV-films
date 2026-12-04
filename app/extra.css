@@ -38,3 +38,14 @@
 .bar{height:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .2s}
 .hint{margin:0;font-size:13px;color:var(--mute);line-height:1.5}
 .login{max-width:420px;margin:12vh auto;padding:0 16px}
+
+/* announcement */
+.ann{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);padding:28px}
+.ann img{width:100%;height:auto;display:block}
+.ann-t{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ann-t h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(44px,7vw,76px);line-height:1;letter-spacing:.03em}
+.ann-t p{margin:0}
+.ann-t .l{font-size:19px;line-height:1.5}
+.ann-t .m{font-size:15px;line-height:1.65;color:var(--mute)}
+.ann-t .g{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+@media(max-width:760px){.ann{grid-template-columns:minmax(0,1fr);gap:24px;padding:20px}}

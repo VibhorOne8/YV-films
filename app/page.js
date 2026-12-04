@@ -1,5 +1,6 @@
 import { SITE } from '@/lib/site';
-import { NEWS, ABOUT, TEAM, SERVICES } from '@/lib/content';
+import Image from 'next/image';
+import { NEWS, ABOUT, TEAM, SERVICES, ANNOUNCEMENT } from '@/lib/content';
 import { getFilms, getMedia } from '@/lib/data';
 import { initials } from '@/lib/media';
 import { Header, Footer, Icon, Socials } from './components/ui';
@@ -24,6 +25,18 @@ export default async function Home() {
         <section id="updates" className="band">
           <div className="wrap" style={{ paddingBlock: 88, display: 'flex', flexDirection: 'column', gap: 40 }}>
             <div className="head"><p className="eyebrow">News</p><h2 className="h2">Latest updates</h2></div>
+            {ANNOUNCEMENT && (
+              <article className="ann">
+                <Image src={ANNOUNCEMENT.image} alt={ANNOUNCEMENT.alt} width={1080} height={1350} sizes="(max-width: 760px) 90vw, 360px" />
+                <div className="ann-t">
+                  <p className="eyebrow">Announcement</p>
+                  <h3>{ANNOUNCEMENT.title}</h3>
+                  <p className="l">{ANNOUNCEMENT.lead}</p>
+                  <p className="m">{ANNOUNCEMENT.credits.map((c, i) => <span key={i}>{c}<br /></span>)}</p>
+                  <p className="g">{ANNOUNCEMENT.tag}</p>
+                </div>
+              </article>
+            )}
             <div className="news">
               {NEWS.map((n, i) => (
                 <article key={i}>
