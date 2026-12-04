@@ -1,7 +1,7 @@
 import { revalidatePath } from 'next/cache';
 import { query, ensure } from '@/lib/db';
 import { cleanFilm } from '@/lib/validate';
-import { json, guard, fail, parseId, removeBlobs } from '@/lib/api';
+import { json, guard, fail, parseId, removeFiles } from '@/lib/api';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,7 +22,7 @@ export async function PATCH(request, { params }) {
       [f.kind, f.title, f.status, f.year, f.language, f.duration, f.synopsis, f.director, f.producer, f.poster_url, f.trailer_url, id],
     );
     // Remove files that were replaced.
-    await removeBlobs([
+    await removeFiles([
       before.poster_url !== f.poster_url ? before.poster_url : '',
       before.trailer_url !== f.trailer_url ? before.trailer_url : '',
     ]);
@@ -42,7 +42,7 @@ export async function DELETE(_request, { params }) {
     await ensure();
     const rows = await query('DELETE FROM films WHERE id = $1 RETURNING *', [id]);
     if (!rows[0]) return json({ error: 'Film not found.' }, 404);
-    await removeBlobs([rows[0].poster_url, rows[0].trailer_url]);
+    await removeFiles([rows[0].poster_url, rows[0].trailer_url]);
     revalidatePath('/');
     return json({ ok: true });
   } catch (error) {

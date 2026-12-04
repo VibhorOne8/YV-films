@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
-import { upload } from '@vercel/blob/client';
+import { createClient } from '@supabase/supabase-js';
 import { isFile, ytThumb } from '@/lib/media';
 
 const STATUSES = ['Released', 'Post-production', 'Upcoming'];
@@ -21,15 +21,15 @@ async function api(url, method = 'GET', body) {
 
 async function sendFile(file, folder, onProgress) {
   try {
-    const blob = await upload(`${folder}/${file.name}`, file, {
-      access: 'public',
-      handleUploadUrl: '/api/upload',
-      multipart: file.size > 8 * 1024 * 1024,
-      onUploadProgress: (e) => onProgress && onProgress(e.percentage),
-    });
-    return blob.url;
+    onProgress && onProgress(35);
+    const s = await api('/api/upload', 'POST', { filename: file.name, contentType: file.type, size: file.size, folder });
+    const sb = createClient(s.url, s.anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
+    const { error } = await sb.storage.from(s.bucket).uploadToSignedUrl(s.path, s.token, file, { contentType: file.type });
+    if (error) throw new Error(error.message);
+    onProgress && onProgress(100);
+    return s.publicUrl;
   } catch (e) {
-    throw new Error(`Upload failed: ${e.message}. Check that a Blob store is connected, or paste a link instead.`);
+    throw new Error(`Upload failed: ${e.message}`);
   }
 }
 
@@ -225,7 +225,7 @@ function Media({ type }) {
   );
 }
 
-export default function Dashboard({ dbReady, hasBlob }) {
+export default function Dashboard({ dbReady, hasStorage }) {
   const [tab, setTab] = useState('featured');
   async function logout() { await fetch('/api/logout', { method: 'POST' }); window.location.reload(); }
   return (
@@ -241,7 +241,7 @@ export default function Dashboard({ dbReady, hasBlob }) {
       </div>
       <div className="wrap adm-body">
         {!dbReady && <p className="msg err">No database is connected, so nothing can be saved yet. Connect a Postgres database in your hosting settings (see the README).</p>}
-        {dbReady && !hasBlob && <p className="msg err">No Blob store is connected, so file uploads will not work yet. You can still paste links. See the README.</p>}
+        {dbReady && !hasStorage && <p className="msg err">File storage (Supabase) is not connected, so file uploads will not work yet. You can still paste links. See the README.</p>}
         <div className="adm-tabs" role="tablist">
           {TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} aria-pressed={tab === t.id} className="btn tab" onClick={() => setTab(t.id)}>{t.label}</button>)}
         </div>

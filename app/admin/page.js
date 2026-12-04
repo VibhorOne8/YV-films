@@ -1,5 +1,6 @@
 import { isAdmin, adminConfigured } from '@/lib/auth';
 import { dbConfigured } from '@/lib/db';
+import { storageConfigured } from '@/lib/storage';
 import Login from './Login';
 import Dashboard from './Dashboard';
 
@@ -18,5 +19,5 @@ export default async function AdminPage() {
     );
   }
   if (!(await isAdmin())) return <Login />;
-  return <Dashboard dbReady={dbConfigured} hasBlob={Boolean(process.env.BLOB_READ_WRITE_TOKEN)} />;
+  return <Dashboard dbReady={dbConfigured} hasStorage={storageConfigured} />;
 }

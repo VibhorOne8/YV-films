@@ -1,7 +1,7 @@
 import { revalidatePath } from 'next/cache';
 import { query, ensure } from '@/lib/db';
 import { cleanMediaEdit } from '@/lib/validate';
-import { json, guard, fail, parseId, removeBlobs } from '@/lib/api';
+import { json, guard, fail, parseId, removeFiles } from '@/lib/api';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,7 +37,7 @@ export async function DELETE(_request, { params }) {
     await ensure();
     const rows = await query('DELETE FROM media WHERE id = $1 RETURNING *', [id]);
     if (!rows[0]) return json({ error: 'Item not found.' }, 404);
-    await removeBlobs([rows[0].url, rows[0].thumb_url]);
+    await removeFiles([rows[0].url, rows[0].thumb_url]);
     revalidatePath('/');
     return json({ ok: true });
   } catch (error) {

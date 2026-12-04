@@ -12,7 +12,7 @@ Website for YV (Yodhan Vijay) Films and Associations, built with Next.js. The pu
 ## Put it online with Vercel
 
 1. Create a free account at vercel.com and choose **Add New > Project**, then import this GitHub repository. Click **Deploy**.
-2. In the project, open **Storage**. Add a **Postgres** database (Neon, from the Marketplace) and a **Blob** store. Both connect themselves and add `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN`.
+2. In the project, open **Storage** and add **Supabase** (Marketplace). It provides both the Postgres database and the file storage, and adds the settings `POSTGRES_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` for you. The storage bucket (`yv-media`) is created automatically on the first upload.
 3. Open **Settings > Environment Variables** and add:
    - `ADMIN_PASSWORD` a long password only the team knows
    - `SESSION_SECRET` any long random text (keeps the admin login safe)
@@ -30,9 +30,9 @@ cp .env.example .env.local      # then edit the values
 LOCAL_DB=1 npm run dev          # LOCAL_DB=1 uses a small local test database, no setup needed
 ```
 
-Uploading files needs a Blob token; without one you can still paste YouTube/Vimeo links and test everything else.
+Uploading files needs the three Supabase values from `.env.example`; without them you can still paste YouTube/Vimeo links and test everything else.
 
 ## Notes
 
 - Enquiry forms open the visitor's email app with the message ready, addressed to the company email. Nothing is stored and no payments are taken.
-- Uploaded files go straight from the browser to Vercel Blob, so large videos work. Deleting an item in admin also deletes its files.
+- Uploaded files go straight from the browser to Supabase Storage. Supabase's free plan accepts files up to 50 MB each and 1 GB in total, so for long films upload to YouTube and paste the link in admin. Deleting an item in admin also deletes its files.
