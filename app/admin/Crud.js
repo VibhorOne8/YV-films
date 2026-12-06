@@ -8,7 +8,7 @@ const niceDate = (d) => (d ? new Date(`${d}T00:00:00`).toLocaleDateString('en-IN
 // One entry per admin tab. A tab is a list plus a form, described here instead of written out each time.
 export const CONFIGS = {
   team: {
-    resource: 'people', filter: { grp: 'team' }, add: 'Add team member', edit: 'Edit team member', imageKey: 'photo_url', folder: 'people',
+    resource: 'people', filter: { grp: 'team' }, defaults: { grp: 'team' }, add: 'Add team member', edit: 'Edit team member', imageKey: 'photo_url', folder: 'people',
     fields: [
       { key: 'name', label: 'Name', required: true },
       { key: 'role', label: 'Role (optional)', hint: 'For example: Cinematographer. Leave empty to show the name only.' },
