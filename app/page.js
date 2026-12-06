@@ -52,7 +52,6 @@ export default async function Home() {
 
         <section id="featured">
           <div className="wrap pad" style={col}>
-            <div className="head"><p className="eyebrow">Spotlight</p><h2 className="h2">Featured films</h2></div>
             <Featured films={featured} />
           </div>
         </section>
