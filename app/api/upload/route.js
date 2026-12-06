@@ -4,7 +4,7 @@ import { SUPABASE_URL, ANON_KEY, BUCKET, MAX_MB, storageConfigured, signUpload }
 export const dynamic = 'force-dynamic';
 
 const ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif', 'video/mp4', 'video/webm', 'video/quicktime'];
-const FOLDERS = ['posters', 'photos', 'videos', 'thumbs', 'films'];
+const FOLDERS = ['posters', 'photos', 'videos', 'thumbs', 'films', 'people', 'updates'];
 
 // Step 1 of an upload: the admin asks for permission, the file then goes from the browser straight to
 // Supabase Storage, so big files never pass through this server.

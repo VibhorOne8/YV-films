@@ -5,8 +5,8 @@ Website for YV (Yodhan Vijay) Films and Associations, built with Next.js. The pu
 ## What is where
 
 - `/` the public website (updates itself within a minute of any change in admin)
-- `/admin` password-protected area to manage featured films, short films, photos and videos
-- `lib/content.js` news, company profile, team and services text
+- `/admin` password-protected area with these tabs: Featured films, Short films, Photos, Videos, Team members, Cast & crew, News, Film updates, Events, Announcements and Company profile
+- `lib/content.js` the list of services, plus placeholder text shown only while no database is connected
 - `lib/site.js` email, phone, WhatsApp and social links (can also be set with environment variables)
 
 ## Put it online with Vercel
